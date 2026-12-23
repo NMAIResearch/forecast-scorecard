@@ -372,7 +372,7 @@ function renderTiers(){
     '<th class="ctr">Reproducible</th>'+
     '<th data-k="tp">Transparency <span class="ar">'+arrow('tp')+'</span></th>';
 
-  let list=filtered(); sortDir = (sortK==='tier')? -1 : sortDir; list.sort(compareT);
+  let list=filtered(); list.sort(compareT);
   const tb=document.getElementById('rows'); tb.innerHTML='';
   list.forEach(d=>{
     const tr=document.createElement('tr');
@@ -432,7 +432,6 @@ render();
   var ico = document.getElementById('themeIcon');
   function apply(theme){
     html.setAttribute('data-theme', theme);
-    try { localStorage.setItem('nmai-theme', theme); } catch(e){}
     if(lbl && ico){
       if(theme === 'dark'){ lbl.textContent = 'THEME: DARK'; ico.textContent = '◐'; }
       else { lbl.textContent = 'THEME: LIGHT'; ico.textContent = '◑'; }
@@ -443,7 +442,9 @@ render();
   if(btn){
     btn.addEventListener('click', function(){
       var now = html.getAttribute('data-theme') || 'light';
-      apply(now === 'dark' ? 'light' : 'dark');
+      var chosen = now === 'dark' ? 'light' : 'dark';
+      apply(chosen);
+      try { localStorage.setItem('nmai-theme', chosen); } catch(e){}
     });
   }
 })();

@@ -227,6 +227,16 @@ class PageShowsTheRecords(unittest.TestCase):
                 for bound in (part or {}).get("open_lower_bounds", []):
                     self.assertIn(f"{bound['id']} lower bound {num(bound['lower_bound'])} {unit}", detail, g["group"])
 
+    def test_a_reload_starts_every_choice_from_all(self):
+        for name in ("geo", "metric", "year"):
+            self.assertIn(f'<select id="{name}" autocomplete="off">', self.text)
+
+    def test_the_colour_theme_is_saved_only_on_a_click(self):
+        for page in (self.text, V02_PAGE.read_text(encoding="utf-8")):
+            before, clicked = page.split("btn.addEventListener('click'")
+            self.assertNotIn("setItem", before)
+            self.assertEqual(clicked.count("localStorage.setItem('nmai-theme'"), 1)
+
     def test_group_details_carry_the_horizon_basis(self):
         basis = load("CANDIDATE_OBSERVATIONS.json").get("horizon_basis", {})
         comparison = load("RESULTS.json")["like_for_like_comparison"]["comparison"]
@@ -355,6 +365,10 @@ class V02PageKeepsItsData(unittest.TestCase):
         html_text = V02_PAGE.read_text(encoding="utf-8")
         found = re.findall(r"const CSV = `(.*?)`;", html_text, re.DOTALL)
         self.assertEqual(found, [V02_CSV.read_text(encoding="utf-8").strip()])
+
+    def test_the_basis_column_can_be_turned(self):
+        page = V02_PAGE.read_text(encoding="utf-8")
+        self.assertNotIn("sortDir = (sortK==='tier')", page)
 
     def test_marked_historical(self):
         self.assertIn("<b>Historical view.</b>", V02_PAGE.read_text(encoding="utf-8"))

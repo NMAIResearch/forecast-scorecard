@@ -155,15 +155,15 @@
     </div>
     <div class="ctl">
       <label for="geo">Geography</label>
-      <select id="geo"><option value="all">All</option><!--GENERATED:geography--><option value="Australia (National Electricity Market)">Australia (National Electricity Market)</option><option value="Belgium">Belgium</option><option value="China (IEA region, including Hong Kong)">China (IEA region, including Hong Kong)</option><option value="Denmark">Denmark</option><option value="EU (BNEF&#x27;s &#x27;bloc&#x27;)">EU (BNEF&#x27;s &#x27;bloc&#x27;)</option><option value="Europe (IEA region)">Europe (IEA region)</option><option value="Finland">Finland</option><option value="France">France</option><option value="Germany">Germany</option><option value="Global">Global</option><option value="Great Britain">Great Britain</option><option value="Italy">Italy</option><option value="Norway">Norway</option><option value="Poland">Poland</option><option value="Sweden">Sweden</option><option value="Switzerland">Switzerland</option><option value="US">US</option><!--/GENERATED:geography--></select>
+      <select id="geo" autocomplete="off"><option value="all">All</option><!--GENERATED:geography--><option value="Australia (National Electricity Market)">Australia (National Electricity Market)</option><option value="Belgium">Belgium</option><option value="China (IEA region, including Hong Kong)">China (IEA region, including Hong Kong)</option><option value="Denmark">Denmark</option><option value="EU (BNEF&#x27;s &#x27;bloc&#x27;)">EU (BNEF&#x27;s &#x27;bloc&#x27;)</option><option value="Europe (IEA region)">Europe (IEA region)</option><option value="Finland">Finland</option><option value="France">France</option><option value="Germany">Germany</option><option value="Global">Global</option><option value="Great Britain">Great Britain</option><option value="Italy">Italy</option><option value="Norway">Norway</option><option value="Poland">Poland</option><option value="Sweden">Sweden</option><option value="Switzerland">Switzerland</option><option value="US">US</option><!--/GENERATED:geography--></select>
     </div>
     <div class="ctl">
       <label for="metric">Metric</label>
-      <select id="metric"><option value="all">All</option><!--GENERATED:metric--><option value="annual_electricity">annual electricity</option><option value="data_centre_capacity">data centre capacity</option><option value="data_centre_capacity_demand">data centre capacity demand</option><option value="data_centre_power_demand_growth">data centre power demand growth</option><option value="historical_model_estimate">historical model estimate</option><option value="installed_capacity">installed capacity</option><!--/GENERATED:metric--></select>
+      <select id="metric" autocomplete="off"><option value="all">All</option><!--GENERATED:metric--><option value="annual_electricity">annual electricity</option><option value="data_centre_capacity">data centre capacity</option><option value="data_centre_capacity_demand">data centre capacity demand</option><option value="data_centre_power_demand_growth">data centre power demand growth</option><option value="historical_model_estimate">historical model estimate</option><option value="installed_capacity">installed capacity</option><!--/GENERATED:metric--></select>
     </div>
     <div class="ctl">
       <label for="year">Year</label>
-      <select id="year"><option value="all">All</option><!--GENERATED:year--><option value="2024">2024</option><option value="2028">2028</option><option value="2030">2030</option><option value="2035">2035</option><option value="2036">2036</option><option value="2037">2037</option><option value="2050">2050</option><!--/GENERATED:year--></select>
+      <select id="year" autocomplete="off"><option value="all">All</option><!--GENERATED:year--><option value="2024">2024</option><option value="2028">2028</option><option value="2030">2030</option><option value="2035">2035</option><option value="2036">2036</option><option value="2037">2037</option><option value="2050">2050</option><!--/GENERATED:year--></select>
     </div>
     <div class="ctl" id="ctl-receipt">
       <span class="lbl" id="lbl-receipt">Receipt</span>
@@ -470,7 +470,6 @@
   var ico = document.getElementById('themeIcon');
   function apply(theme){
     html.setAttribute('data-theme', theme);
-    try { localStorage.setItem('nmai-theme', theme); } catch(e){}
     if(lbl && ico){
       if(theme === 'dark'){ lbl.textContent = 'THEME: DARK'; ico.textContent = '◐'; }
       else { lbl.textContent = 'THEME: LIGHT'; ico.textContent = '◑'; }
@@ -481,7 +480,9 @@
   if(btn){
     btn.addEventListener('click', function(){
       var now = html.getAttribute('data-theme') || 'light';
-      apply(now === 'dark' ? 'light' : 'dark');
+      var chosen = now === 'dark' ? 'light' : 'dark';
+      apply(chosen);
+      try { localStorage.setItem('nmai-theme', chosen); } catch(e){}
     });
   }
 })();
