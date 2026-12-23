@@ -8,8 +8,10 @@ renders without its script and no figure on it is typed by hand. A candidate's r
 computes: a receipt counts only while it binds the candidate's current row and the candidate source list. The page's script
 only filters, sorts and opens rows.
 
-    python3 build.py           rewrite the generated parts of index.html
-    python3 build.py --check   exit 1 if index.html differs from what the records give
+    python3 -B build.py           rewrite the generated parts of index.html
+    python3 -B build.py --check   exit 1 if index.html differs from what the records give
+
+Both stop with exit 1 when v0.5/RESULTS.json is not what v0.5/reproduce.py computes from the current records.
 
 Pure standard library, no dependencies. The page of the v0.2 dataset is kept in v0.2/ with its own build.py.
 """
@@ -34,11 +36,21 @@ def load(records, name):
 
 
 def reproducer(records):
-    """The records' own reproduce.py, loaded as a module, for its candidate receipt rule."""
+    """The records' own reproduce.py, loaded as a module. No bytecode is written: the package check refuses any file that
+    does not belong to v0.5/."""
+    sys.dont_write_bytecode = True
     spec = importlib.util.spec_from_file_location("reproduce_v0_5", records / "reproduce.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def results_are_current(records):
+    """Whether RESULTS.json is what reproduce.py computes from the records as they are now."""
+    module = reproducer(records)
+    data, sources, receipts = module.load(records)
+    candidates = module.load_candidates(records, data)
+    return module.encoded(module.results(data, sources, receipts, candidates)) == (records / "RESULTS.json").read_bytes()
 
 
 def figures(records):
@@ -230,6 +242,9 @@ def render(page, blocks):
 def main(argv):
     if not HTML.exists() or not RECORDS.is_dir():
         print("error: run this from the folder with index.html and v0.5/")
+        return 1
+    if not results_are_current(RECORDS):
+        print("error: v0.5/RESULTS.json is not what v0.5/reproduce.py computes from the records")
         return 1
     page = HTML.read_text(encoding="utf-8")
     built = render(page, generate(RECORDS))

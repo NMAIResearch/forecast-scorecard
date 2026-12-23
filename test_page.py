@@ -10,8 +10,11 @@ Pure standard library.
 import contextlib
 import io
 import json
+import os
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from html.parser import HTMLParser
@@ -262,6 +265,36 @@ class PageShowsTheRecords(unittest.TestCase):
 
 
 class PageFollowsChangedRecords(unittest.TestCase):
+    def test_building_leaves_the_package_as_it_was(self):
+        environment = {k: v for k, v in os.environ.items() if k != "PYTHONDONTWRITEBYTECODE"}
+        with tempfile.TemporaryDirectory() as folder:
+            records = copy_of_records(folder)
+            shutil.rmtree(records / "__pycache__", ignore_errors=True)
+            for name in ("build.py", "index.html"):
+                shutil.copy(build.HERE / name, folder)
+            built = subprocess.run([sys.executable, "build.py", "--check"], cwd=folder, env=environment, capture_output=True)
+            self.assertEqual(built.returncode, 0, built.stdout)
+            checked = subprocess.run([sys.executable, "-B", "reproduce.py", "--check"], cwd=records, capture_output=True)
+            self.assertEqual(checked.returncode, 0, checked.stdout)
+
+    def test_a_changed_registered_figure_stops_the_build_until_the_results_are_remade(self):
+        with tempfile.TemporaryDirectory() as folder:
+            records = copy_of_records(folder)
+            doc = load("OBSERVATIONS.json", records)
+            doc["records"][2]["point"] = doc["records"][2]["low"] = doc["records"][2]["high"] = 1945
+            (records / "OBSERVATIONS.json").write_text(json.dumps(doc), encoding="utf-8")
+            page, original = Path(folder) / "index.html", (build.HTML, build.RECORDS)
+            shutil.copy(build.HTML, page)
+            try:
+                build.HTML, build.RECORDS = page, records
+                for arguments in ([], ["--check"]):
+                    with contextlib.redirect_stdout(io.StringIO()) as printed:
+                        self.assertEqual(build.main(arguments), 1)
+                    self.assertIn("RESULTS.json", printed.getvalue())
+                self.assertEqual(page.read_bytes(), original[0].read_bytes())
+            finally:
+                build.HTML, build.RECORDS = original
+
     def test_a_stale_candidate_receipt_is_not_shown_as_supported(self):
         with tempfile.TemporaryDirectory() as folder:
             records = copy_of_records(folder)
