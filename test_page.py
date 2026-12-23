@@ -164,7 +164,8 @@ class PageShowsTheRecords(unittest.TestCase):
             self.assertEqual(cells[8], r["crypto_scope"].replace("_", " "), rid)
             self.assertEqual(row["attrs"]["data-kind"], kind, rid)
             if r.get("superseded_by"):
-                self.assertIn(f"superseded by {r['superseded_by']}", cells[1], rid)
+                self.assertIn(f"superseded by {r['superseded_by']} (the newer figure)", cells[1], rid)
+                self.assertIn(f"#row-{r['superseded_by']}", self.page.links, rid)
 
     def test_receipts_and_admission(self):
         results = load("RESULTS.json")
@@ -256,6 +257,24 @@ class PageShowsTheRecords(unittest.TestCase):
         mixed = load("RESULTS.json")["like_for_like_comparison"]["groups_mixing_cryptocurrency_scopes"]
         shown = re.search(r"<!--GENERATED:groupsmixed-->(.*?)<!--/GENERATED", self.text).group(1)
         self.assertEqual(shown, build.e("; ".join(group_name(g) for g in mixed)))
+
+    def test_the_page_says_who_gave_the_receipts(self):
+        for name, key, maker in (("SUPPORT_REVIEW.json", "registered", "Google Gemini "),
+                                 ("CANDIDATE_SUPPORT_REVIEW.json", "candidates", "OpenAI GPT-")):
+            for review in load(name)["reviews"]:
+                self.assertTrue(review["reviewer"].startswith(maker), f"{key}: {review['reviewer']}")
+        readme = (build.HERE / "README.md").read_text(encoding="utf-8")
+        for text in (self.text, readme):
+            self.assertIn("A receipt is an AI model's recorded verdict on whether the source states the figure. Google's Gemini "
+                          "checked the registered figures. OpenAI's GPT models checked the candidates; GPT-6 also helped with the "
+                          "drafting. None comes from an outside person.", spaced(text))
+
+    def test_the_readme_counts_are_those_of_the_records(self):
+        readme = spaced((build.HERE / "README.md").read_text(encoding="utf-8"))
+        status = [v for v in load("RESULTS.json")["support_review"]["by_observation"].values()]
+        self.assertIn(f"A sourced table of {len(self.figures)} published figures", readme)
+        self.assertIn(f"Of the {len(status)} registered figures, {status.count('supported')} are supported and "
+                      f"{status.count('partly supported')} partly.", readme)
 
     def test_a_reload_starts_every_choice_from_all(self):
         for name in ("geo", "metric", "year"):

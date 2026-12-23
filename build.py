@@ -135,7 +135,8 @@ def figure_rows(rows):
                       "sort-id": r["id"], "sort-forecaster": r["forecaster"], "sort-geography": r["geography"],
                       "sort-year": r["horizon"], "sort-metric": r["metric"], "sort-receipt": r["receipt"] or ""}
         data = " ".join(f'data-{k}="{e(v)}"' for k, v in attributes.items())
-        superseded = f' <span class="note">superseded by {e(r["superseded_by"])}</span>' if r["superseded_by"] else ""
+        superseded = (f' <span class="note">superseded by <a href="#row-{e(r["superseded_by"])}">{e(r["superseded_by"])}</a> '
+                      f'(the newer figure)</span>' if r["superseded_by"] else "")
         year_note = f' <span class="note">{e(r["horizon_basis"])}</span>' if r["horizon_basis"] else ""
         admission = (f' <span class="note">{"admitted" if r["admitted"] else "not admitted"}</span>'
                      if r["kind"] == "candidate" else "")
