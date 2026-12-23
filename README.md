@@ -5,9 +5,9 @@ for anyone who wants to quote or compare them: it shows what each figure measure
 does not score accuracy. The figures are for data centres as a whole, which also do work that is not AI, so do not quote
 them as the electricity use of AI.
 
-An example: Goldman Sachs first put the growth in data-centre power demand by 2030 at 220 per cent (from 2023), and later
-at 170 per cent (from 2025). That looks like a cut. On the same 2025 base, its figure rose from about 117 to about 170
-per cent.
+An example: in March 2026 Goldman Sachs put the growth in data-centre power demand by 2030 at 220 per cent (from 2023), and
+in August 2026 at about 170 per cent (from 2025). That looks like a cut. On the same 2025 base, its figure rose from about
+117 to about 170 per cent.
 
 **[Open the interactive page](https://nmairesearch.github.io/forecast-scorecard/)**
 
