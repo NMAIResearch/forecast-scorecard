@@ -1,6 +1,6 @@
 # AI Energy-Demand Forecast Scorecard
 
-A sourced table of 46 published figures on data-centre electricity, from the IEA, LBNL, Goldman Sachs and others. It is
+A sourced table of 46 published figures on data-centre electricity, from the International Energy Agency (IEA), Lawrence Berkeley National Laboratory (LBNL), Goldman Sachs and others. It is
 for anyone who wants to quote or compare them: it shows what each figure measures and which ones cannot be compared. It
 does not score accuracy. The figures are for data centres, not for AI alone, so do not quote them as the electricity use
 of AI.
@@ -50,8 +50,9 @@ off line-ending conversion, because the check compares exact bytes.
 ## A separate forecast for Ireland
 
 [`ireland-data-centre-forecast-2026-11-05.md`](ireland-data-centre-forecast-2026-11-05.md) is not part of the paper. It
-registers, by SHA-256 digest only, a forecast of metered data-centre electricity in Ireland for 2026 to 2030. The numbers
-are not published yet, because the terms of reuse of one source are not settled.
+registers a forecast of metered data-centre electricity in Ireland for 2026 to 2030 by its digital fingerprint only (a
+SHA-256 digest), so that anybody can check later that the numbers were fixed on that day. They are not published yet,
+because the terms of reuse of one source are not settled.
 
 ## Interactive page
 

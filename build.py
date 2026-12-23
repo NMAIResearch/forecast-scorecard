@@ -205,7 +205,7 @@ def group_rows(groups, rows):
                     members.append(oid)
         excluded = ", ".join(str(x.get("id", x)) if isinstance(x, dict) else str(x) for x in g.get("excluded_short_of_supported", []))
         highest = "; ".join([e(number(s["maximum_stated_bound"]))] + [
-            f'<span class="bound">open lower bound {e(number(o["lower_bound"]))} ({e(o["id"])})</span>'
+            f'<span class="bound">at least {e(number(o["lower_bound"]))}, no upper limit ({e(o["id"])})</span>'
             for o in s.get("open_lower_bounds", [])])
         key = f"g{i}"
         out.append(

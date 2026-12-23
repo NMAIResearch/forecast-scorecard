@@ -238,7 +238,7 @@ class PageShowsTheRecords(unittest.TestCase):
         for g, row in zip(comparison, self.groups):
             s, cells = g["like_for_like"], row["cells"]
             self.assertEqual(cells[0], group_name(g["group"]))
-            highest = "; ".join([num(s["maximum_stated_bound"])] + [f"open lower bound {num(b['lower_bound'])} ({b['id']})"
+            highest = "; ".join([num(s["maximum_stated_bound"])] + [f"at least {num(b['lower_bound'])}, no upper limit ({b['id']})"
                                                                     for b in s["open_lower_bounds"]])
             self.assertEqual(cells[1:6], [num(s["n_observations"]), num(s["n_publishers"]), num(s["minimum_stated_bound"]),
                                           highest, width(s["span_width"])], g["group"])
