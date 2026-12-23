@@ -6,8 +6,8 @@ does not score accuracy. The figures are for data centres, not for AI alone, so 
 of AI.
 
 An example: in March 2026 Goldman Sachs put the growth in data-centre power demand by 2030 at 220 per cent (from 2023), and
-in August 2026 at about 170 per cent (from 2025). That looks like a cut. On the same 2025 base, its figure rose from about
-117 to about 170 per cent.
+in August 2026 at about 170 per cent (from 2025). That looks like a cut, but it is a rise: on the same 2025 base,
+the figure went from about 117 to about 170 per cent.
 
 **[Open the interactive page](https://nmairesearch.github.io/forecast-scorecard/)**
 
@@ -38,7 +38,7 @@ the `v0.5` folder:
 python3 -B reproduce.py --check
 ```
 
-If it reports unexpected entries, delete `v0.5/__pycache__` and run it again.
+If it reports unexpected entries, delete the folder `__pycache__` inside `v0.5` and run it again.
 
 To see a comparison that is allowed, run `python3 -B reproduce.py --compare O20 O12`. To see one that is refused, use
 `O11 O12`.
