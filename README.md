@@ -14,7 +14,7 @@ the figure went from about 117 to about 170 per cent.
 Data, code and paper for *The AI Energy-Demand Forecast Scorecard: what data-centre electricity forecasts measure and what can be checked*, by NMAI Research (ORCID
 [0009-0003-4213-7769](https://orcid.org/0009-0003-4213-7769)). Licence: CC BY 4.0.
 
-This work was produced through an AI-assisted workflow directed and reviewed by the author.
+This work was produced through an AI-assisted workflow. The author directed the work and approved this version for release.
 
 - **Version 0.5** is in [`v0.5/`](v0.5/). Its 17 files are byte-identical to the Zenodo record
   [10.5281/zenodo.23434495](https://doi.org/10.5281/zenodo.23434495).
