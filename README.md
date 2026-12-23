@@ -2,8 +2,8 @@
 
 A sourced table of 46 published figures on data-centre electricity, from the IEA, LBNL, Goldman Sachs and others. It is
 for anyone who wants to quote or compare them: it shows what each figure measures and which ones cannot be compared. It
-does not score accuracy. The figures are for data centres as a whole, which also do work that is not AI, so do not quote
-them as the electricity use of AI.
+does not score accuracy. The figures are for data centres, not for AI alone, so do not quote them as the electricity use
+of AI.
 
 An example: in March 2026 Goldman Sachs put the growth in data-centre power demand by 2030 at 220 per cent (from 2023), and
 in August 2026 at about 170 per cent (from 2025). That looks like a cut. On the same 2025 base, its figure rose from about
