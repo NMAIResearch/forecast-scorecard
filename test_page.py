@@ -36,6 +36,24 @@ def num(value):
     return "none" if value is None else json.dumps(value)
 
 
+def width(value):
+    """A span width without the rounding tail of a subtraction."""
+    return f"{value:.10g}"
+
+
+def group_name(group):
+    """A group's name as the page shows it: the base year is named, and left out where there is none."""
+    *parts, base_year = group.replace("_", " ").split(" / ")
+    return " / ".join(parts + ([] if base_year == "None" else [f"base year {base_year}"]))
+
+
+def groups_in_page_order(records=RECORDS):
+    """Groups that hold more than one observation first; otherwise the order of the results."""
+    comparison = load("RESULTS.json", records)["like_for_like_comparison"]["comparison"]
+    several = [g for g in comparison if g["like_for_like"]["n_observations"] > 1]
+    return several + [g for g in comparison if g not in several]
+
+
 def spaced(text):
     return " ".join(str(text).split())
 
@@ -213,19 +231,31 @@ class PageShowsTheRecords(unittest.TestCase):
                     self.assertIn(sideways, ("auto", "scroll"), f"{selector.strip()} sets {prop}: {value.strip()}")
 
     def test_groups_display_the_results(self):
-        comparison = load("RESULTS.json")["like_for_like_comparison"]["comparison"]
+        comparison = groups_in_page_order()
         self.assertEqual(len(self.groups), len(comparison))
         more = {r["attrs"]["id"]: r for r in self.page.table("groups", "more")}
         for g, row in zip(comparison, self.groups):
             s, cells = g["like_for_like"], row["cells"]
-            self.assertEqual(cells[0], g["group"].replace("_", " "))
+            self.assertEqual(cells[0], group_name(g["group"]))
+            highest = "; ".join([num(s["maximum_stated_bound"])] + [f"open lower bound {num(b['lower_bound'])} ({b['id']})"
+                                                                    for b in s["open_lower_bounds"]])
             self.assertEqual(cells[1:6], [num(s["n_observations"]), num(s["n_publishers"]), num(s["minimum_stated_bound"]),
-                                          num(s["maximum_stated_bound"]), num(s["span_width"])], g["group"])
+                                          highest, width(s["span_width"])], g["group"])
             unit = g["group"].split(" / ")[2]
             detail = more[row["attrs"]["data-more"]]["cells"][0]
             for part in (s, g.get("same_geography_any_vintage_or_base_year"), g.get("same_metric_unit_and_year")):
+                if part:
+                    count, publishers = part["n_observations"], part["n_publishers"]
+                    self.assertIn(f"{count} observation{'s' if count != 1 else ''} from "
+                                  f"{publishers} publisher{'s' if publishers != 1 else ''};", detail, g["group"])
+                    self.assertIn(f"(width {width(part['span_width'])})", detail, g["group"])
                 for bound in (part or {}).get("open_lower_bounds", []):
                     self.assertIn(f"{bound['id']} lower bound {num(bound['lower_bound'])} {unit}", detail, g["group"])
+
+    def test_mixed_groups_are_named_as_in_the_table(self):
+        mixed = load("RESULTS.json")["like_for_like_comparison"]["groups_mixing_cryptocurrency_scopes"]
+        shown = re.search(r"<!--GENERATED:groupsmixed-->(.*?)<!--/GENERATED", self.text).group(1)
+        self.assertEqual(shown, build.e("; ".join(group_name(g) for g in mixed)))
 
     def test_a_reload_starts_every_choice_from_all(self):
         for name in ("geo", "metric", "year"):
@@ -239,7 +269,7 @@ class PageShowsTheRecords(unittest.TestCase):
 
     def test_group_details_carry_the_horizon_basis(self):
         basis = load("CANDIDATE_OBSERVATIONS.json").get("horizon_basis", {})
-        comparison = load("RESULTS.json")["like_for_like_comparison"]["comparison"]
+        comparison = groups_in_page_order()
         more = {r["attrs"]["id"]: r for r in self.page.table("groups", "more")}
         checked = 0
         for g, row in zip(comparison, self.groups):

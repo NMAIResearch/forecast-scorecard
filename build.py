@@ -157,12 +157,28 @@ def figure_rows(rows):
     return "\n".join(out)
 
 
+def width(value):
+    """A span width with ten significant digits, as reproduce.py prints numbers, so that no rounding tail shows."""
+    return f"{value:.10g}"
+
+
+def counted(n, noun):
+    return f"{n} {noun}" if n == 1 else f"{n} {noun}s"
+
+
+def group_name(group):
+    """geography / metric / unit / target year, and the base year where there is one."""
+    parts = group.split(" / ")
+    base_year = parts.pop()
+    return words(" / ".join(parts if base_year == "None" else parts + [f"base year {base_year}"]))
+
+
 def set_text(s, unit):
     if not s:
         return ""
-    parts = [f"{e(s['n_observations'])} observations from {e(s['n_publishers'])} publishers",
+    parts = [f"{counted(s['n_observations'], 'observation')} from {counted(s['n_publishers'], 'publisher')}",
              f"stated bounds {e(number(s['minimum_stated_bound']))} to {e(number(s['maximum_stated_bound']))} {e(unit)} "
-             f"(width {e(number(s['span_width']))})"]
+             f"(width {width(s['span_width'])})"]
     if s.get("observation_ids"):
         parts.append(e(", ".join(s["observation_ids"])))
     if s.get("open_lower_bounds"):
@@ -176,7 +192,7 @@ def set_text(s, unit):
 def group_rows(groups, rows):
     basis = {r["id"]: r["horizon_basis"] for r in rows if r["horizon_basis"]}
     out = []
-    for i, g in enumerate(groups, 1):
+    for i, g in enumerate(sorted(groups, key=lambda g: g["like_for_like"]["n_observations"] < 2), 1):
         geography, metric, unit, year = (g["group"].split(" / ") + ["", "", "", ""])[:4]
         s = g["like_for_like"]
         wider = (("Same geography, any vintage or base year", g.get("same_geography_any_vintage_or_base_year")),
@@ -187,15 +203,18 @@ def group_rows(groups, rows):
                 if oid in basis and oid not in members:
                     members.append(oid)
         excluded = ", ".join(str(x.get("id", x)) if isinstance(x, dict) else str(x) for x in g.get("excluded_short_of_supported", []))
+        highest = "; ".join([e(number(s["maximum_stated_bound"]))] + [
+            f'<span class="bound">open lower bound {e(number(o["lower_bound"]))} ({e(o["id"])})</span>'
+            for o in s.get("open_lower_bounds", [])])
         key = f"g{i}"
         out.append(
             f'<tr class="row" id="row-{key}" data-id="{key}" data-more="more-{key}" data-geo="{e(geography)}" '
             f'data-metric="{e(metric)}" data-year="{e(year)}">'
             f'<td><button type="button" class="more-btn" aria-expanded="false" aria-controls="more-{key}">'
-            f'{words(g["group"])}</button></td>'
+            f'{group_name(g["group"])}</button></td>'
             f'<td class="num">{e(s["n_observations"])}</td><td class="num">{e(s["n_publishers"])}</td>'
-            f'<td class="num">{e(number(s["minimum_stated_bound"]))}</td><td class="num">{e(number(s["maximum_stated_bound"]))}</td>'
-            f'<td class="num">{e(number(s["span_width"]))}</td><td>{words(", ".join(s.get("crypto_scopes", [])))}</td>'
+            f'<td class="num">{e(number(s["minimum_stated_bound"]))}</td><td class="num">{highest}</td>'
+            f'<td class="num">{width(s["span_width"])}</td><td>{words(", ".join(s.get("crypto_scopes", [])))}</td>'
             f'<td>{e(excluded)}</td></tr>')
         items = [("Like for like", set_text(s, unit))] + [(name, set_text(w, unit)) for name, w in wider]
         items.append(("Target year basis", "; ".join(f"{e(oid)}: {e(basis[oid])}" for oid in members)))
@@ -224,7 +243,7 @@ def generate(records):
         "shown": e(len(rows)), "total": e(len(rows)), "registered": e(registered), "candidates": e(len(rows) - registered),
         "supported": e(sum(r["receipt"] == "supported" for r in rows)),
         "groupsmore": e(comparison["groups_with_more_than_one_observation"]), "groupstotal": e(len(comparison["comparison"])),
-        "groupsmixed": words("; ".join(comparison["groups_mixing_cryptocurrency_scopes"])),
+        "groupsmixed": "; ".join(group_name(g) for g in comparison["groups_mixing_cryptocurrency_scopes"]),
         "grouprule": e(comparison["rule"]),
         "supportrule": e(results["support_review"]["rule"]), "admissionrule": e(results["candidate_admission"]["rule"]),
         "definitions": "".join(f"<dt>{words(k)}</dt><dd>{e(v)}</dd>" for k, v in sorted(observations["field_definitions"].items())),
