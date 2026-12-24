@@ -40,6 +40,9 @@ python3 -B reproduce.py --check
 
 If it reports unexpected entries, delete the folder `__pycache__` inside `v0.5` and run it again.
 
+`v0.5/PAPER.pdf` was printed again on 24 December 2026 from the same text, because the first print had lost the links in
+its tables. The copy on Zenodo is still the first print.
+
 To see a comparison that is allowed, run `python3 -B reproduce.py --compare O20 O12`. To see one that is refused, use
 `O11 O12`.
 
