@@ -2,11 +2,11 @@
 
 This work was produced through an AI-assisted workflow directed and reviewed by the author.
 
-This file registers a forecast by its SHA-256 digests. The forecast's vintage date is 2026-11-05. The forecast file itself is not published here, because it carries figures from EirGrid and SONI's All-Island Resource Adequacy Assessment 2026–2035 data workbook, whose terms of reuse are not yet settled. It will be published once they are, and it can then be checked against the digests below, which fix every number in it.
+This file registers a forecast by its SHA-256 digests. The forecast's vintage date is 2026-11-05. The forecast file itself is not published, because it carries figures from EirGrid and SONI's All-Island Resource Adequacy Assessment 2026–2035 data workbook, and EirGrid has not given permission to reproduce them. This page stays as the record that the forecast was made on that day. Until 26 December 2026 it said that the forecast would be published once the terms of reuse were settled.
 
 ## What is forecast
 
-The forecast covers data centres' metered electricity consumption in Ireland for each year from 2026 to 2030, in GWh, as the Central Statistics Office (CSO) publishes it in table MEC02. That is mains-metered use as the CSO classifies it, not all data-centre electricity in Ireland. Each year has a range, and the range carries no probability. The forecast will be scored against the CSO's releases by the method the protocol fixed before the forecast existed.
+The forecast covers data centres' metered electricity consumption in Ireland for each year from 2026 to 2030, in GWh, as the Central Statistics Office (CSO) publishes it in table MEC02. That is mains-metered use as the CSO classifies it, not all data-centre electricity in Ireland. Each year has a range, and the range carries no probability. It was to be scored against the CSO's releases by the method the protocol fixed before the forecast existed. No score will be published, because readers could not check it without the numbers.
 
 ## Digests (SHA-256)
 

@@ -81,8 +81,8 @@ off line-ending conversion, because the check compares exact bytes.
 
 [`ireland-data-centre-forecast-2026-11-05.md`](ireland-data-centre-forecast-2026-11-05.md) is not part of the paper. It
 registers a forecast of metered data-centre electricity in Ireland for 2026 to 2030 by its digital fingerprint only (a
-SHA-256 digest), so that anybody can check later that the numbers were fixed on that day. They are not published yet,
-because the terms of reuse of one source are not settled.
+SHA-256 digest). The numbers stay private, because the forecast contains figures of the grid operator EirGrid, which has
+not given permission to show them.
 
 ## Interactive page
 
