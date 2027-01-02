@@ -78,18 +78,18 @@ python3 -B -m unittest test_page -v
 
 The v0.2 page (Zenodo [10.5281/zenodo.20708978](https://doi.org/10.5281/zenodo.20708978), 15 June 2026) remains in `v0.2/` with `build.py` over `forecast_scorecard_data.csv`; its "verified" and "confirmed" labels belong to v0.2, not later claim-support verdicts.
 
-## AI assistance and interests
+## AI assistance
 
 The author directed the work and approved this version for release.
 
-| Model, maker | Harness | Work done | Its maker's interest |
-|---|---|---|---|
-| GPT-6, GPT-6 Astra and GPT-6.1 Sol, OpenAI | Codex 0.162.1 for earlier checks; Codex and Codex CLI, versions not recorded; in part not recorded | Data retrieval, calculations, literature search, draft, candidate checks, page styling, Ireland forecast registration | Takes part in the AI industry whose data-centre electricity demand these forecasts describe |
-| Claude Opus 4.8 to 5.6 and Fable 5.1, Anthropic | Claude Code CLI, version not recorded; in part not recorded | Data retrieval, calculations, literature search, draft, interactive page, controls, updates | Takes part in the AI industry whose data-centre electricity demand these forecasts describe |
-| Gemini 3.8 Flash High, Google | Antigravity CLI, version not recorded | Review of registered figures and hand-written sentences | Takes part in the AI industry whose data-centre electricity demand these forecasts describe |
-| Kimi K3.1 Pro, Moonshot AI | Kimi Code CLI, version not recorded | Data registration for Ireland forecast digest | Takes part in the AI industry whose data-centre electricity demand these forecasts describe |
-| Gemini 4 Neon, Google | Antigravity 1.6.5 | Draft of this page | Takes part in the AI industry whose data-centre electricity demand these forecasts describe |
-| Claude Fable 5.2, Anthropic | Claude Code 2.1.358 | Planning, check of the draft | Takes part in the AI industry whose data-centre electricity demand these forecasts describe |
+| Model, maker | Harness | Work done |
+|---|---|---|
+| GPT-6, GPT-6 Astra and GPT-6.1 Sol, OpenAI | Codex 0.162.1 for earlier checks; Codex and Codex CLI, versions not recorded; in part not recorded | Data retrieval, calculations, literature search, draft, candidate checks, page styling, Ireland forecast registration |
+| Claude Opus 4.8 to 5.6 and Fable 5.1, Anthropic | Claude Code CLI, version not recorded; in part not recorded | Data retrieval, calculations, literature search, draft, interactive page, controls, updates |
+| Gemini 3.8 Flash High, Google | Antigravity CLI, version not recorded | Review of registered figures and hand-written sentences |
+| Kimi K3.1 Pro, Moonshot AI | Kimi Code CLI, version not recorded | Data registration for Ireland forecast digest |
+| Gemini 4 Neon, Google | Antigravity 1.6.5 | Draft of this page |
+| Claude Fable 5.2, Anthropic | Claude Code 2.1.358 | Planning, check of the draft |
 
 These models are not neutral, and AI errors may survive review.
 
